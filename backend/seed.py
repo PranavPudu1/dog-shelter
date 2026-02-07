@@ -1,0 +1,117 @@
+"""Run this once to populate the database with sample dogs and a staff account."""
+from app import create_app, db
+from app.models.dog import Dog
+from app.models.user import User
+import bcrypt
+from datetime import date
+
+app = create_app()
+
+with app.app_context():
+    if Dog.query.first():
+        print("Database already has data — skipping seed.")
+    else:
+        pw = bcrypt.hashpw("password".encode(), bcrypt.gensalt()).decode()
+        staff = User(email="staff@shelter.com", password_hash=pw, name="Shelter Staff", role="staff")
+        db.session.add(staff)
+
+        dogs = [
+            Dog(name="Rex", breed="Romanian Mioritic", age_years=3, age_months=0, gender="male", size="large",
+                description="Gentle giant rescued from the streets of Bucharest. Loves belly rubs and long walks.",
+                status="available", intake_date=date(2024, 6, 15), photo_url="https://placedog.net/500/400?id=1"),
+            Dog(name="Luna", breed="Carpathian Shepherd Mix", age_years=2, age_months=4, gender="female", size="large",
+                description="Found as a puppy near Brasov. Very loyal and protective, great with families.",
+                status="available", intake_date=date(2024, 8, 3), photo_url="https://placedog.net/500/400?id=2"),
+            Dog(name="Micu", breed="Terrier Mix", age_years=1, age_months=6, gender="male", size="small",
+                description="Tiny but full of energy. Rescued from a rural village outside Cluj.",
+                status="available", intake_date=date(2024, 9, 20), photo_url="https://placedog.net/500/400?id=3"),
+            Dog(name="Daria", breed="Labrador Mix", age_years=4, age_months=0, gender="female", size="medium",
+                description="Sweet and calm. Was abandoned at a gas station near Timisoara.",
+                status="available", intake_date=date(2024, 7, 10), photo_url="https://placedog.net/500/400?id=4"),
+            Dog(name="Bruno", breed="German Shepherd Mix", age_years=5, age_months=2, gender="male", size="large",
+                description="Older boy but still playful. Rescued from a public shelter in Constanta.",
+                status="available", intake_date=date(2024, 5, 1), photo_url="https://placedog.net/500/400?id=5"),
+            Dog(name="Nala", breed="Beagle Mix", age_years=1, age_months=0, gender="female", size="medium",
+                description="Curious sniffer who loves exploring. Found wandering near Sibiu.",
+                status="available", intake_date=date(2024, 10, 5), photo_url="https://placedog.net/500/400?id=6"),
+            Dog(name="Costel", breed="Mixed Breed", age_years=6, age_months=0, gender="male", size="medium",
+                description="A wise old soul. Has been at the shelter the longest — deserves a forever home.",
+                status="available", intake_date=date(2024, 1, 12), special_needs="Needs daily joint supplements.",
+                photo_url="https://placedog.net/500/400?id=7"),
+            Dog(name="Floare", breed="Poodle Mix", age_years=2, age_months=8, gender="female", size="small",
+                description="Fluffy and friendly. Great with kids and other dogs.",
+                status="available", intake_date=date(2024, 11, 1), photo_url="https://placedog.net/500/400?id=8"),
+            Dog(name="Zuzu", breed="Romanian Raven Shepherd", age_years=4, age_months=3, gender="female", size="large",
+                description="Beautiful black coat. Found guarding an abandoned farm near Oradea. Fiercely loyal once she trusts you, but needs a patient owner willing to earn her love.",
+                status="available", intake_date=date(2024, 3, 22), photo_url="https://placedog.net/500/400?id=9"),
+            Dog(name="Patrocle", breed="Mixed Breed", age_years=7, age_months=0, gender="male", size="medium",
+                description="Senior gentleman found limping along the E81 highway. Had a broken leg that healed crooked but he gets around fine. The sweetest, most grateful dog in the shelter.",
+                status="available", intake_date=date(2023, 11, 8), special_needs="Old leg injury — avoid long runs. Needs ramp for car rides.",
+                photo_url="https://placedog.net/500/400?id=10"),
+            Dog(name="Bianca", breed="Husky Mix", age_years=2, age_months=0, gender="female", size="large",
+                description="Striking blue eyes. Dumped at the shelter gate in a cardboard box as a puppy. High energy, needs daily exercise and a yard. Howls when she is happy.",
+                status="available", intake_date=date(2024, 4, 15), photo_url="https://placedog.net/500/400?id=11"),
+            Dog(name="Grivei", breed="Mixed Breed", age_years=3, age_months=5, gender="male", size="medium",
+                description="Classic Romanian street dog — scrappy, clever, and utterly charming. Learned to open his kennel door twice. Good with other dogs, ignores cats.",
+                status="available", intake_date=date(2024, 2, 1), photo_url="https://placedog.net/500/400?id=12"),
+            Dog(name="Sanda", breed="Pointer Mix", age_years=1, age_months=8, gender="female", size="medium",
+                description="Found as a stray in Iasi with her littermates. Athletic and eager to please — would excel at agility. Already knows sit and paw.",
+                status="available", intake_date=date(2024, 7, 30), photo_url="https://placedog.net/500/400?id=13"),
+            Dog(name="Marius", breed="Bucovina Shepherd Mix", age_years=5, age_months=0, gender="male", size="large",
+                description="Massive fluffy bear of a dog. Was chained outside a house in Suceava for years before a neighbor called us. Gentle despite everything he has been through.",
+                status="available", intake_date=date(2024, 1, 5), special_needs="Anxiety around chains and loud noises. Needs a calm home.",
+                photo_url="https://placedog.net/500/400?id=14"),
+            Dog(name="Cora", breed="Dachshund Mix", age_years=3, age_months=2, gender="female", size="small",
+                description="Short legs, big personality. Found in a ditch near Craiova during a rainstorm. Loves to burrow under blankets and steal socks.",
+                status="available", intake_date=date(2024, 9, 12), photo_url="https://placedog.net/500/400?id=15"),
+            Dog(name="Vulpe", breed="Spitz Mix", age_years=2, age_months=6, gender="male", size="small",
+                description="Looks like a little fox — hence the name. Found scavenging near a market in Galati. Extremely food-motivated which makes training easy.",
+                status="available", intake_date=date(2024, 6, 18), photo_url="https://placedog.net/500/400?id=16"),
+            Dog(name="Doina", breed="Collie Mix", age_years=4, age_months=0, gender="female", size="medium",
+                description="Smart herding instincts. Rescued from a hoarding situation in Pitesti with 30 other dogs. Has blossomed into a confident, affectionate girl.",
+                status="available", intake_date=date(2024, 5, 25), photo_url="https://placedog.net/500/400?id=17"),
+            Dog(name="Tigru", breed="Pit Bull Mix", age_years=3, age_months=0, gender="male", size="large",
+                description="Brindle coat earned him his name (Tiger). Found wandering a construction site in Bucharest sector 5. Loves people, wiggly tail, thinks he is a lapdog.",
+                status="available", intake_date=date(2024, 8, 20), photo_url="https://placedog.net/500/400?id=18"),
+            Dog(name="Ileana", breed="Labrador Mix", age_years=1, age_months=3, gender="female", size="medium",
+                description="Golden puppy energy. Her mom was rescued pregnant from the streets of Alba Iulia. Born in the shelter — only life she knows. Deserves a real home.",
+                status="available", intake_date=date(2025, 1, 10), photo_url="https://placedog.net/500/400?id=19"),
+            Dog(name="Dragomir", breed="German Shepherd Mix", age_years=6, age_months=4, gender="male", size="large",
+                description="Former guard dog surrendered by owner who moved abroad. Well-trained, knows commands in Romanian. Walks beautifully on leash.",
+                status="available", intake_date=date(2024, 12, 3), photo_url="https://placedog.net/500/400?id=20"),
+            Dog(name="Puf", breed="Bichon Mix", age_years=5, age_months=0, gender="male", size="small",
+                description="Little cloud of white fur. Found matted and scared under a parked car in Constanta. After a full groom, turned out to be the happiest dog alive.",
+                status="available", intake_date=date(2024, 10, 28), photo_url="https://placedog.net/500/400?id=21"),
+            Dog(name="Rada", breed="Mixed Breed", age_years=2, age_months=10, gender="female", size="medium",
+                description="Tan and white with one floppy ear. Caught by animal control in Targu Mures after living in a pack. Took a few weeks to trust people, now she is a total lovebug.",
+                status="available", intake_date=date(2024, 4, 7), photo_url="https://placedog.net/500/400?id=22"),
+            Dog(name="Hector", breed="Rottweiler Mix", age_years=4, age_months=6, gender="male", size="large",
+                description="Big blocky head and a heart of gold. Rescued from a dog fighting ring near Buzau. Despite his past, zero aggression — just wants to lean against you and be petted.",
+                status="available", intake_date=date(2024, 3, 15), special_needs="Scars on face and ears. Needs slow introductions to new dogs.",
+                photo_url="https://placedog.net/500/400?id=23"),
+            Dog(name="Mia", breed="Jack Russell Mix", age_years=1, age_months=4, gender="female", size="small",
+                description="Bouncy little firecracker. Surrendered by a family in Ploiesti who underestimated her energy. Needs an active owner who can keep up.",
+                status="available", intake_date=date(2025, 1, 20), photo_url="https://placedog.net/500/400?id=24"),
+            Dog(name="Nicu", breed="Mixed Breed", age_years=8, age_months=0, gender="male", size="medium",
+                description="The granddad of the shelter. Graying muzzle, calm disposition. Found sleeping in a churchyard in Sighisoara. Just wants a warm bed and a quiet life.",
+                status="available", intake_date=date(2023, 9, 1), special_needs="Mild arthritis. Daily glucosamine supplement.",
+                photo_url="https://placedog.net/500/400?id=25"),
+            Dog(name="Carmen", breed="Vizsla Mix", age_years=2, age_months=2, gender="female", size="medium",
+                description="Sleek russet coat and endless stamina. Found running loose along train tracks near Deva. Born to run — perfect for a hiking or running partner.",
+                status="available", intake_date=date(2024, 11, 15), photo_url="https://placedog.net/500/400?id=26"),
+            Dog(name="Bogdan", breed="Caucasian Shepherd Mix", age_years=3, age_months=0, gender="male", size="large",
+                description="Absolute unit. Rescued from a rural property in Maramures where he was left behind. Fluffy, stubborn, and surprisingly gentle with children.",
+                status="available", intake_date=date(2024, 6, 1), photo_url="https://placedog.net/500/400?id=27"),
+            Dog(name="Anca", breed="Cocker Spaniel Mix", age_years=3, age_months=7, gender="female", size="small",
+                description="Silky ears and soulful brown eyes. Owner passed away in Arad and family did not want her. House-trained, knows tricks, just needs someone to love her again.",
+                status="available", intake_date=date(2024, 8, 5), photo_url="https://placedog.net/500/400?id=28"),
+            Dog(name="Lupu", breed="Czechoslovakian Wolfdog Mix", age_years=2, age_months=0, gender="male", size="large",
+                description="Looks like a wolf, acts like a puppy. Found in the forests near Sinaia. Not for first-time owners — needs structure and experienced handling.",
+                status="available", intake_date=date(2024, 12, 20), photo_url="https://placedog.net/500/400?id=29"),
+            Dog(name="Sorina", breed="Mixed Breed", age_years=1, age_months=0, gender="female", size="medium",
+                description="Adorable mutt with spots everywhere. Born under a porch in Baia Mare. Playful, goofy, gets along with everyone — dogs, cats, kids, you name it.",
+                status="available", intake_date=date(2025, 2, 1), photo_url="https://placedog.net/500/400?id=30"),
+        ]
+        db.session.add_all(dogs)
+        db.session.commit()
+        print(f"Seeded {len(dogs)} dogs and 1 staff account (staff@shelter.com / password)")
